@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Affair</title>
+
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #171111;
+    color: #2e211e;
+    font-family: 'Cormorant Garamond', serif;
+    padding: 25px 12px;
+}
+
+.page {
+    max-width: 1050px;
+    margin: auto;
+    padding: 18px;
+    background: #4a202c;
+    border: 5px double #a47b79;
+    outline: 2px dashed #b18b8a;
+    outline-offset: 5px;
+    box-shadow: 0 0 35px #000;
+}
+
+.inner {
+    background:
+        repeating-linear-gradient(
+            90deg,
+            rgba(70,50,40,.04) 0px,
+            transparent 2px,
+            transparent 5px
+        ),
+        #b7a89a;
+    padding: 20px;
+    border: 2px solid #d5c3b0;
+}
+
+header {
+    background: #211716;
+    border: 5px double #c4a99c;
+    padding: 30px 10px;
+    text-align: center;
+    color: #e0d0bd;
+}
+
+.subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: normal;
+    color: #e5d7c7;
+    text-shadow: 3px 3px #672f3b;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.paper {
+    background: #eee4d5;
+    border: 3px double #8b7162;
+    padding: 20px;
+    box-shadow: 3px 4px 8px #55443b55;
+}
+
+.paper h2 {
+    font-family: 'IM Fell English', serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.paper p, .paper li {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.paper ul {
+    padding-left: 20px;
+}
+
+.main-card {
+    background: #e9dfd1;
+    border: 5px double #806a5e;
+    outline: 1px solid #eee2d4;
+    outline-offset: 5px;
+    padding: clamp(20px, 5vw, 45px);
+    min-height: 420px;
+}
+
+.ornament {
+    text-align: center;
+    font-size: 25px;
+    color: #77444b;
+    margin-bottom: 15px;
+}
+
+.main-card h2 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(35px, 6vw, 60px);
+    text-align: center;
+    margin-bottom: 20px;
+    color: #43232a;
+}
+
+.main-card p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.signature {
+    font-family: 'IM Fell English', serif;
+    text-align: right;
+    font-style: italic;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+.gallery {
+    margin-top: 30px;
+}
+
+.gallery h2 {
+    text-align: center;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 40px;
+    margin-bottom: 20px;
+    color: #382126;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.photo {
+    background: #eee5d9;
+    padding: 8px;
+    border: 1px solid #88766b;
+    box-shadow: 3px 4px 8px #0003;
+    transform: rotate(-1deg);
+    transition: .3s;
+}
+
+.photo:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.photo:hover {
+    transform: scale(1.04) rotate(0);
+}
+
+.photo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo p {
+    text-align: center;
+    font-family: 'IM Fell English', serif;
+    margin-top: 7px;
+}
+
+/* VINYL RECORD PLAYER */
+
+.music-player {
+    margin-top: 18px;
+    padding-top: 17px;
+    border-top: 1px dashed #a58a78;
+    text-align: center;
+}
+
+.music-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 17px;
+    color: #43232a;
+    margin-bottom: 14px;
+}
+
+.record-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 125px;
+    height: 125px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: transform .2s;
+}
+
+.record-button:hover {
+    transform: scale(1.06);
+}
+
+.record-button:focus-visible {
+    outline: 3px dashed #77444b;
+    outline-offset: 5px;
+}
+
+.vinyl {
+    position: relative;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #24191a 0px,
+            #24191a 3px,
+            #493039 4px,
+            #24191a 5px
+        );
+    border: 3px solid #1c1515;
+    box-shadow: 3px 4px 8px #0005;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vinyl::before {
+    content: "";
+    position: absolute;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #b7a89a;
+    border: 3px double #a47b79;
+}
+
+.vinyl::after {
+    content: "H ♡";
+    position: absolute;
+    color: #4a202c;
+    font-family: 'IM Fell English', serif;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.record-button.playing .vinyl {
+    animation: spin-record 3s linear infinite;
+}
+
+@keyframes spin-record {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.music-status {
+    margin-top: 10px;
+    font-family: 'IM Fell English', serif;
+    font-size: 14px;
+    color: #67464a;
+}
+
+.music-hint {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #806a5e;
+    font-style: italic;
+}
+
+/* BIRTHDAY CAKE */
+
+.cake-section {
+    margin-top: 45px;
+    padding: 30px 15px;
+    text-align: center;
+    background: #eee4d5;
+    border: 4px double #8b7162;
+    box-shadow: 3px 4px 8px #55443b55;
+    overflow: hidden;
+}
+
+.cake-section h2 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 38px;
+    color: #43232a;
+    margin-bottom: 8px;
+}
+
+.cake-section .cake-intro {
+    font-family: 'IM Fell English', serif;
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #5a3b38;
+}
+
+.cake-stage {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cake-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 230px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+    transition: transform .2s;
+}
+
+.cake-button:hover {
+    transform: scale(1.04);
+}
+
+.cake-button:focus-visible {
+    outline: 3px dashed #77444b;
+    outline-offset: 8px;
+}
+
+.cake {
+    position: relative;
+    width: 175px;
+    height: 90px;
+    background: #713c48;
+    border: 3px solid #49252d;
+    border-radius: 8px 8px 13px 13px;
+    box-shadow: inset 0 -12px #512b35;
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: -3px;
+    width: 175px;
+    height: 24px;
+    background: #e4c9b9;
+    border: 3px solid #8d5960;
+    border-radius: 50%;
+}
+
+.cake::after {
+    content: "✧  ❦  ✧";
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    color: #e8cdb7;
+    font-size: 20px;
+}
+
+.plate {
+    width: 210px;
+    height: 15px;
+    background: #b8a18e;
+    border: 3px solid #806a5e;
+    border-radius: 50%;
+    margin-top: -2px;
+}
+
+.candles {
+    position: absolute;
+    top: 13px;
+    display: flex;
+    gap: 22px;
+    z-index: 3;
+}
+
+.candle {
+    position: relative;
+    width: 9px;
+    height: 42px;
+    background: repeating-linear-gradient(
+        45deg,
+        #e8d6c5,
+        #e8d6c5 5px,
+        #9a5961 5px,
+        #9a5961 9px
+    );
+    border-radius: 3px 3px 0 0;
+}
+
+.flame {
+    position: absolute;
+    top: -17px;
+    left: 1px;
+    width: 7px;
+    height: 13px;
+    background: #e6a94f;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #e6a94f;
+    animation: flicker .7s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: scale(1) rotate(-5deg); }
+    to { transform: scale(1.15) rotate(5deg); }
+}
+
+.cake-instruction {
+    margin-top: 15px;
+    font-family: 'IM Fell English', serif;
+    font-size: 17px;
+    color: #43232a;
+    letter-spacing: 1px;
+}
+
+.cake-message {
+    display: none;
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(25px, 5vw, 40px);
+    color: #713c48;
+    margin-top: 15px;
+}
+
+.cake-section.blown .cake-button {
+    animation: cake-disappear .45s forwards;
+    pointer-events: none;
+}
+
+@keyframes cake-disappear {
+    0% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(.2) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+.cake-section.blown .cake-instruction {
+    display: none;
+}
+
+.cake-section.blown .cake-message {
+    display: block;
+    animation: message-appear .8s ease forwards;
+}
+
+@keyframes message-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 15px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.cake-section.blown .confetti {
+    animation: confetti-burst 1.5s ease-out forwards;
+}
+
+@keyframes confetti-burst {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                calc(-50% + var(--x)),
+                calc(-50% + var(--y))
+            )
+            rotate(var(--rotation))
+            scale(.7);
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px 10px;
+    font-family: 'IM Fell English', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #332321;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 12px;
+    }
+
+    .page {
+        padding: 8px;
+    }
+
+    .inner {
+        padding: 10px;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .photos {
+        grid-template-columns: 1fr;
+    }
+
+    .photo img {
+        height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<div class="inner">
+
+<header>
+    <p class="subtitle">A DAY WORTH REMEMBERING</p>
+    <h1>Birthday of the coolest person</h1>
+    <p class="subtitle">✦ shitted WITH LOVE ✦</p>
+</header>
+
+<div class="content">
+
+<aside class="sidebar">
+
+    <div class="paper">
+        <h2>✧ The Occasion ✧</h2>
+        <p><b>Date: December 30</b></p>
+        <p><b>Celebrating:</b> Hana </p>
+        <p><b>Chapter:</b>15!.</p>
+    </div>
+
+    <div class="paper">
+        <h2>Little Reminders</h2>
+        <ul>
+            <li>Today is your day.</li>
+            <li>You deserve happiness.</li>
+            <li>Make another beautiful memory.</li>
+            <li>Never forget how loved you are.</li>
+        </ul>
+    </div>
+
+    <div class="paper">
+        <h2>Today's Quote</h2>
+        <p style="text-align:center; font-style:italic;">
+            “Do me a favour and ask if you need some help.” — Do Me a Favour
+        </p>
+
+        <!-- VINYL MUSIC PLAYER -->
+        <div class="music-player">
+
+            <p class="music-title">✧ A song for you ♡ ✧</p>
+
+            <button
+                class="record-button"
+                id="recordButton"
+                aria-label="Play music"
+                aria-pressed="false"
+                type="button"
+            >
+                <div class="vinyl"></div>
+            </button>
+
+            <p class="music-status" id="musicStatus">
+                Tap the record to play ♡
+            </p>
+
+            <p class="music-hint">
+                just for you.
+            </p>
+
+            <audio id="birthdaySong" preload="none">
+                <source src="audio.mp3" type="audio/mpeg">
+              
+            </audio>
+
+            </audio>
+
+        </div>
+    </div>
+
+</aside>
+
+<main>
+
+<section class="main-card">
+
+    <div class="ornament">༺ ♡ ༻</div>
+
+    <h2>Happy Birthday!</h2>
+
+    <p>Dear Hana,</p>
+
+    <p>
+        Today is your freaking birthday! You are officially a not so
+        tween!
+    </p>
+
+    <p>
+        I hope year bring you unexpected happiness,
+        wonderful experiences, and countless reasons
+        to smile.
+    </p>
+
+    <p>
+       I know this isn't the best birthaday gift, but i'll make it up 
+       to you. I just really wanted to make you sometging to show how much i care
+       about you. You are the jolliest person ever and i hope no storm
+       can ever take that away from you.
+    </p>
+
+    <div class="ornament">✧ ❦ ✧</div>
+
+    <p><b>May your hoes shake, because this shit a give and take.</b></p>
+
+    <div class="signature">With love, Samrina ♡</div>
+
+</section>
+
+</main>
+</div>
+
+<section class="gallery">
+
+    <h2>Memories & Keepsakes</h2>
+
+    <div class="photos">
+
+        <div class="photo">
+            <img src="first.jpg" alt="Memory one">
+        </div>
+
+        <div class="photo">
+            <img src="second.jpg" alt="Memory two">
+        </div>
+
+        <div class="photo">
+            <img src="3rd.jpg" alt="Memory three">
+        </div>
+
+    </div>
+</section>
+
+<!-- BIRTHDAY CAKE -->
+
+<section class="cake-section" id="birthdayCake">
+
+    <h2>✧ A Little Birthday Surprise ✧</h2>
+
+    <p class="cake-intro">
+        A birthday isn't complete without a cake, is it?
+    </p>
+
+    <div class="cake-stage">
+
+        <button class="cake-button" id="cakeButton" aria-label="Tap to blow out the birthday candles">
+
+            <div class="candles">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+                <div class="candle"><div class="flame"></div></div>
+            </div>
+
+            <div class="cake"></div>
+            <div class="plate"></div>
+
+        </button>
+
+        <div id="confettiContainer"></div>
+
+    </div>
+
+    <p class="cake-instruction" id="cakeInstruction">
+        ✧ Tap to blow out the candles ✧
+    </p>
+
+    <p class="cake-message">
+        HAPPY BIRTHDAY, HANA! ♡
+    </p>
+
+</section>
+
+<footer>
+    ✧ MADE WITH LOVE ✧
+    <p>You are the puppy to my kitty (ew)</p>
+</footer>
+
+</div>
+</div>
+
+<script>
+/* VINYL PLAYER */
+
+const recordButton = document.getElementById("recordButton");
+const birthdaySong = document.getElementById("birthdaySong");
+const musicStatus = document.getElementById("musicStatus");
+
+recordButton.addEventListener("click", async function() {
+
+    if (birthdaySong.paused) {
+
+        try {
+            await birthdaySong.play();
+
+            recordButton.classList.add("playing");
+            recordButton.setAttribute("aria-label", "Pause music");
+            recordButton.setAttribute("aria-pressed", "true");
+            musicStatus.textContent = "Now playing ♡";
+
+        } catch (error) {
+            musicStatus.textContent = "Add your song.mp3 file first ♡";
+        }
+
+    } else {
+
+        birthdaySong.pause();
+
+        recordButton.classList.remove("playing");
+        recordButton.setAttribute("aria-label", "Play music");
+        recordButton.setAttribute("aria-pressed", "false");
+        musicStatus.textContent = "Music paused ♡";
+
+    }
+
+});
+
+birthdaySong.addEventListener("ended", function() {
+    recordButton.classList.remove("playing");
+    recordButton.setAttribute("aria-label", "Play music");
+    recordButton.setAttribute("aria-pressed", "false");
+    musicStatus.textContent = "Tap the record to play again ♡";
+});
+
+
+/* BIRTHDAY CAKE CONFETTI */
+
+const cakeButton = document.getElementById("cakeButton");
+const cakeSection = document.getElementById("birthdayCake");
+const confettiContainer = document.getElementById("confettiContainer");
+
+let cakeBlown = false;
+
+cakeButton.addEventListener("click", function() {
+
+    if (cakeBlown) return;
+
+    cakeBlown = true;
+    cakeSection.classList.add("blown");
+
+    const colors = [
+        "#713c48",
+        "#a47b79",
+        "#d5b99c",
+        "#e6c9b5",
+        "#8b7162",
+        "#d6a85f",
+        "#f1e3d1"
+    ];
+
+    for (let i = 0; i < 55; i++) {
+
+        const confetti = document.createElement("span");
+
+        confetti.classList.add("confetti");
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 90 + Math.random() * 180;
+
+        const x = Math.cos(angle) * distance;
+        const y = Math.sin(angle) * distance;
+
+        confetti.style.setProperty("--x", x + "px");
+        confetti.style.setProperty("--y", y + "px");
+        confetti.style.setProperty(
+            "--rotation",
+            (Math.random() * 1000) + "deg"
+        );
+
+        confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDelay =
+            (Math.random() * 0.25) + "s";
+
+        if (Math.random() > 0.5) {
+            confetti.style.borderRadius = "50%";
+            confetti.style.width = "9px";
+            confetti.style.height = "9px";
+        }
+
+        confettiContainer.appendChild(confetti);
+    }
+
+});
+</script>
+
+</body>
+</html>
